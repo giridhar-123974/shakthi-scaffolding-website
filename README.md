@@ -114,9 +114,11 @@ flowchart LR
 ├── contact.html        # Quotation inquiry form (WhatsApp, Email, Call Now) & contact details
 ├── styles.css          # Global styles, responsive grids, modals, and dark theme rules
 ├── script.js           # Project switcher, FAQ accordion, theme toggle, lightbox & contact logic
-├── server.js           # Static file HTTP server (defaults to port 3000)
+├── server.js           # Static file HTTP server (clean URLs, gzip compression & cache headers)
+├── sitemap.xml         # XML sitemap covering all 7 public pages
+├── robots.txt          # Search engine crawler directives and sitemap reference
 └── assets/
-    └── images/         # Brand logo (brand-logo.png) and site/project photography
+    └── images/         # Optimized WebP & JPG brand logo (srcset), favicon, and SEO project photography
 ```
 
 ---
@@ -125,7 +127,7 @@ flowchart LR
 
 | Page | File | Title |
 | :--- | :--- | :--- |
-| Home | `index.html` | Shakthi Scaffolding \| Scaffolding Rental & Installation in Bangalore & Andhra Pradesh |
+| Home | `index.html` | Shakthi Scaffolding \| Scaffolding Rental & Installation in Bangalore and Andhra Pradesh |
 | About | `about.html` | About Us \| Shakthi Scaffolding — Bangalore & Andhra Pradesh |
 | Services | `services.html` | Services \| Shakthi Scaffolding — Bangalore & Andhra Pradesh |
 | Projects | `projects.html` | Projects \| Shakthi Scaffolding — Bangalore & Andhra Pradesh |

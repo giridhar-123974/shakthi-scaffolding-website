@@ -7,7 +7,8 @@
 // Project Stories Data for projects.html
 const projectStoriesData = [
   {
-    image: "assets/images/project-reliance-digital.jpg",
+    image: "assets/images/reliance-digital-commercial-scaffolding-kadapa.webp",
+    alt: "Reliance Digital commercial facade scaffolding near Koti Reddy Circle, Kadapa",
     number: "PROJECT 01",
     title: "Reliance Digital Commercial Scaffolding",
     location: "Commercial • Kadapa, Andhra Pradesh",
@@ -18,7 +19,8 @@ const projectStoriesData = [
     result: "Professional external scaffolding system installed for the Reliance Digital showroom, ensuring safe access for façade installation, signage work, and exterior maintenance while maintaining uninterrupted operations."
   },
   {
-    image: "assets/images/project-shirdi-sai.jpg",
+    image: "assets/images/shirdi-sai-electricals-industrial-scaffolding-kadapa.webp",
+    alt: "Shirdi Sai Electricals industrial manufacturing facility steel scaffolding in Kadapa, Andhra Pradesh",
     number: "PROJECT 02",
     title: "Shirdi Sai Electricals Manufacturing Facility",
     location: "Industrial • Kadapa, Andhra Pradesh",
@@ -29,7 +31,8 @@ const projectStoriesData = [
     result: "Professional industrial scaffolding installation for the Shirdi Sai Electricals manufacturing facility. Our team provided safe and reliable access solutions for structural steel erection, exterior cladding, façade works, roofing, maintenance, and finishing operations while maintaining the highest safety standards."
   },
   {
-    image: "assets/images/project-dwaraka-nagar.jpg",
+    image: "assets/images/multi-storey-commercial-scaffolding-andhra-pradesh.webp",
+    alt: "Multi-storey commercial building external Cuplock scaffolding in Kadapa and Rayachoti, Andhra Pradesh",
     number: "PROJECT 03",
     title: "Commercial Building External Scaffolding",
     location: "Commercial • Andhra Pradesh",
@@ -40,7 +43,8 @@ const projectStoriesData = [
     result: "Complete external scaffolding system for a multi-storey commercial complex in Andhra Pradesh, providing safe access for exterior finishing, plastering, and painting with maximum stability."
   },
   {
-    image: "assets/images/project-prakruthi-nagar.jpg",
+    image: "assets/images/residential-apartment-scaffolding-kadapa.webp",
+    alt: "Residential apartment perimeter Cuplock scaffolding with safety netting in Prakruthi Nagar, Kadapa",
     number: "PROJECT 04",
     title: "Residential Apartment Scaffolding Project",
     location: "Residential • Kadapa, Andhra Pradesh",
@@ -51,7 +55,8 @@ const projectStoriesData = [
     result: "Safe perimeter scaffolding with green safety nets for multi-floor residential apartments, ensuring secure access for exterior plastering, painting, and maintenance works."
   },
   {
-    image: "assets/images/project-smart-bazaar.jpg",
+    image: "assets/images/smart-bazaar-commercial-building-scaffolding-kadapa.webp",
+    alt: "Smart Bazaar multi-storey commercial building scaffolding near Nehru Park, Kadapa",
     number: "PROJECT 05",
     title: "Smart Bazaar Commercial Building Scaffolding",
     location: "Mixed Development • Kadapa, Andhra Pradesh",
@@ -403,14 +408,46 @@ document.addEventListener('DOMContentLoaded', () => {
   bindModalDismiss('callModal', 'callModalClose', 'callModalOkBtn');
   bindModalDismiss('emailModal', 'emailModalClose', 'emailModalOkBtn');
 
-  // 1. Mobile Menu Toggle
+  // 1. Mobile Menu Toggle with aria-expanded & outside-click/Escape dismiss
   const menuToggle = document.getElementById('menuToggle');
   const mainNav = document.getElementById('mainNav');
   if (menuToggle && mainNav) {
-    menuToggle.addEventListener('click', () => {
-      mainNav.classList.toggle('open');
+    const closeMenu = () => {
+      mainNav.classList.remove('open');
+      menuToggle.setAttribute('aria-expanded', 'false');
+    };
+
+    menuToggle.addEventListener('click', event => {
+      event.stopPropagation();
+      const isOpen = mainNav.classList.toggle('open');
+      menuToggle.setAttribute('aria-expanded', String(isOpen));
+    });
+
+    mainNav.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', closeMenu);
+    });
+
+    document.addEventListener('click', event => {
+      if (mainNav.classList.contains('open') && !mainNav.contains(event.target) && !menuToggle.contains(event.target)) {
+        closeMenu();
+      }
+    });
+
+    document.addEventListener('keydown', event => {
+      if (event.key === 'Escape' && mainNav.classList.contains('open')) {
+        closeMenu();
+        menuToggle.focus();
+      }
     });
   }
+
+  // Lightbox Escape key dismiss
+  document.addEventListener('keydown', event => {
+    const lightbox = document.getElementById('lightbox');
+    if (event.key === 'Escape' && lightbox && lightbox.style.display !== 'none') {
+      closeLightbox();
+    }
+  });
 
   // 2. Theme Toggle (Dark/Light mode)
   const themeToggle = document.getElementById('themeToggle');
@@ -493,6 +530,7 @@ document.addEventListener('DOMContentLoaded', () => {
           setTimeout(() => {
             if (img) {
               img.src = data.image;
+              if (data.alt) img.alt = data.alt;
               img.style.objectPosition = data.position || 'center center';
             }
             if (type) type.textContent = data.type;
@@ -509,6 +547,25 @@ document.addEventListener('DOMContentLoaded', () => {
           }, 120);
         }
       });
+    });
+  }
+
+  // 5. Subtle Scroll-Reveal Animation (respects prefers-reduced-motion)
+  const prefersReducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const revealTargets = document.querySelectorAll('.trust-badge-card, .service-card, .project-card, .review-card, .location-seo-card, .principle, .safety-item');
+  if (!prefersReducedMotion && 'IntersectionObserver' in window && revealTargets.length > 0) {
+    const observer = new IntersectionObserver((entries, obs) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-visible');
+          obs.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.08, rootMargin: '0px 0px -24px 0px' });
+
+    revealTargets.forEach(el => {
+      el.classList.add('reveal');
+      observer.observe(el);
     });
   }
 });
